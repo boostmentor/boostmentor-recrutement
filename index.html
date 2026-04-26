@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boostmentor — Recrutement Setter A-Player</title>
+<meta name="description" content="Deviens setter A-player pour les meilleurs coachs francophones. Formé, placé, payé au résultat sur des offres à 2 500€+.">
+
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg-base: #0a0a0e;
+  --bg-deeper: #060608;
+  --bg-elevated: #12121a;
+  --silver-bright: #e8e8ec;
+  --silver: #c8c8d0;
+  --silver-mid: #b0b0bc;
+  --silver-dim: #8a8a92;
+  --charcoal: #5a5a62;
+  --charcoal-deep: #3a3a42;
+  --charcoal-darker: #2a2a30;
+  --line-faint: rgba(255,255,255,0.08);
+  --line-soft: rgba(255,255,255,0.14);
+  --line-strong: rgba(255,255,255,0.22);
+  --white: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-base);
+  color: var(--silver);
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ====== ATMOSPHERIC BACKGROUND ====== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 80% 10%, rgba(200, 200, 208, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 20% 60%, rgba(90, 90, 98, 0.12) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 90%, rgba(74, 74, 82, 0.06) 0%, transparent 60%),
+    linear-gradient(180deg, #0e0e12 0%, #060608 50%, #0a0a0e 100%);
+  z-index: -2;
+  pointer-events: none;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    repeating-radial-gradient(circle at 0 0, rgba(255,255,255,0.012) 0, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 50px);
+  background-size: 50px 50px;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ====== EDITORIAL CHROME ====== */
+.serif {
+  font-family: 'Fraunces', 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 300;
+}
+
+.eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--silver-dim);
+}
+
+.fine-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--silver-dim) 30%, var(--silver-dim) 70%, transparent 100%);
+  opacity: 0.4;
+}
+
+/* ====== TOP NAV ====== */
+.topnav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 20px 60px;
+  background: rgba(10, 10, 14, 0.78);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--line-faint);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topnav-brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  height: 32px;
+  transition: opacity 0.3s ease;
+}
+
+.topnav-brand:hover {
+  opacity: 0.7;
+}
+
+.topnav-logo {
+  height: 32px;
+  width: auto;
+  display: block;
+}
+
+.topnav-cta {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-decoration: none;
+  padding: 10px 20px;
+  border: 1px solid var(--line-strong);
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.topnav-cta:hover {
+  background: var(--white);
+  color: var(--bg-base);
+  border-color: var(--white);
+}
+
+/* ====== HERO ====== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 140px 80px 80px;
+  position: relative;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.hero-eyebrow-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.hero-eyebrow-row .eyebrow {
+  color: var(--silver-mid);
+}
+
+.hero-eyebrow-row .divider {
+  width: 40px;
+  height: 1px;
+  background: var(--silver-dim);
+}
+
+.hero-h1 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 900;
+  font-size: clamp(48px, 7.5vw, 120px);
+  letter-spacing: -0.04em;
+  line-height: 0.94;
+  color: var(--white);
+  text-transform: uppercase;
+  margin-bottom: 40px;
+  max-width: 1200px;
+}
+
+.hero-h1 .accent {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  text-transform: none;
+  letter-spacing: -0.02em;
+  color: var(--silver-bright);
+}
+
+.hero-sub {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(20px, 2.2vw, 30px);
+  color: var(--silver-bright);
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  max-width: 760px;
+  margin-bottom: 56px;
+}
+
+.hero-negations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px 56px;
+  margin-bottom: 72px;
+}
+
+.hero-negation {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--silver);
+  letter-spacing: -0.005em;
+}
+
+.hero-negation .check {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.hero-negation .check::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--silver-dim);
+  border-radius: 50%;
+}
+
+.hero-negation .check::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 4px;
+  width: 9px;
+  height: 5px;
+  border-left: 1.5px solid var(--white);
+  border-bottom: 1.5px solid var(--white);
+  transform: rotate(-45deg);
+}
+
+/* ====== VIDEO INTÉGRÉE AU HERO ====== */
+.hero-video {
+  margin-top: 80px;
+  margin-bottom: 56px;
+  max-width: 1100px;
+  width: 100%;
+}
+
+.hero-cta {
+  display: flex;
+  justify-content: center;
+}
+
+.video-eyebrow-row {
+  display: flex;
+  align-items: baseline;
+  gap: 32px;
+  margin-bottom: 32px;
+}
+
+.video-eyebrow-row .num {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 14px;
+  color: var(--silver-dim);
+  letter-spacing: 0.05em;
+}
+
+.video-eyebrow-row .title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+.video-eyebrow-row .meta {
+  margin-left: auto;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 13px;
+  color: var(--silver-dim);
+}
+
+.video-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--bg-deeper);
+  border: 1px solid var(--line-soft);
+  overflow: hidden;
+  transition: border-color 0.4s ease;
+}
+
+.video-frame:hover {
+  border-color: var(--line-strong);
+}
+
+.video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ====== PRIMARY CTA BUTTON ====== */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 44px;
+  background: var(--white);
+  color: var(--bg-base);
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  border: 1px solid var(--white);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: '→';
+  font-size: 18px;
+  font-weight: 400;
+  transition: transform 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: transparent;
+  color: var(--white);
+}
+
+.btn-primary:hover::after {
+  transform: translateX(6px);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 36px;
+  background: transparent;
+  color: var(--white);
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--line-strong);
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--white);
+  background: rgba(255,255,255,0.04);
+}
+
+/* ====== SECTIONS ====== */
+section.editorial {
+  padding: 120px 80px;
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 40px;
+  margin-bottom: 80px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.section-header-num {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 28px;
+  color: var(--silver-dim);
+  flex-shrink: 0;
+}
+
+.section-header-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: clamp(36px, 5vw, 72px);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--white);
+  text-transform: uppercase;
+}
+
+.section-header-tag {
+  margin-left: auto;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 15px;
+  color: var(--silver-dim);
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+  align-self: center;
+}
+
+.section-intro {
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-size: 22px;
+  line-height: 1.55;
+  color: var(--silver-bright);
+  max-width: 740px;
+  margin-bottom: 60px;
+  letter-spacing: -0.005em;
+}
+
+.section-intro em {
+  font-style: italic;
+  color: var(--white);
+}
+
+/* ====== PILLARS (LE SYSTÈME) ====== */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.pillar {
+  background: var(--bg-deeper);
+  border: 1px solid var(--line-soft);
+  padding: 48px 32px;
+  position: relative;
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.pillar:hover {
+  border-color: var(--line-strong);
+  background: var(--bg-elevated);
+}
+
+.pillar-num {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 48px;
+  color: var(--silver-dim);
+  line-height: 1;
+  margin-bottom: 28px;
+  opacity: 0.5;
+}
+
+.pillar-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  margin-bottom: 14px;
+  text-transform: uppercase;
+}
+
+.pillar-tag {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 14px;
+  color: var(--silver-mid);
+  margin-bottom: 24px;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+.pillar-desc {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--silver);
+  margin-top: auto;
+}
+
+/* ====== BONUS BLOCK ====== */
+.bonus-block {
+  margin-top: 4px;
+  background: var(--bg-deeper);
+  border: 1px solid var(--line-soft);
+  padding: 56px 64px;
+  display: flex;
+  align-items: center;
+  gap: 56px;
+  position: relative;
+  transition: border-color 0.4s ease;
+}
+
+.bonus-block:hover {
+  border-color: var(--line-strong);
+}
+
+.bonus-mark {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 96px;
+  color: var(--silver-dim);
+  opacity: 0.55;
+  line-height: 0.8;
+  flex-shrink: 0;
+  margin-top: -8px;
+}
+
+.bonus-content {
+  flex: 1;
+}
+
+.bonus-eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--silver-dim);
+  margin-bottom: 16px;
+}
+
+.bonus-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: clamp(26px, 2.6vw, 36px);
+  letter-spacing: -0.02em;
+  color: var(--white);
+  margin-bottom: 14px;
+  line-height: 1.15;
+}
+
+.bonus-desc {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--silver);
+  max-width: 760px;
+}
+
+/* ====== VIDEO TESTIMONIALS — LONGUES (16:9) ====== */
+.video-testimonials-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  margin-bottom: 80px;
+}
+
+.video-testimonial {
+  background: var(--bg-deeper);
+  border: 1px solid var(--line-soft);
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.video-testimonial:hover {
+  border-color: var(--line-strong);
+}
+
+.video-testimonial-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--bg-base);
+}
+
+.video-testimonial-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.4s ease;
+  filter: brightness(0.85);
+}
+
+.video-testimonial:hover .video-testimonial-thumb img {
+  transform: scale(1.03);
+  filter: brightness(1);
+}
+
+.video-testimonial-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, rgba(6,6,8,0.05) 0%, rgba(6,6,8,0.45) 100%);
+  transition: background 0.4s ease;
+}
+
+.video-testimonial:hover .video-testimonial-overlay {
+  background: linear-gradient(180deg, rgba(6,6,8,0) 0%, rgba(6,6,8,0.3) 100%);
+}
+
+.video-play-btn {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+}
+
+.video-play-btn::before {
+  content: '';
+  display: block;
+  width: 0;
+  height: 0;
+  border-left: 22px solid var(--bg-base);
+  border-top: 13px solid transparent;
+  border-bottom: 13px solid transparent;
+  margin-left: 6px;
+}
+
+.video-testimonial:hover .video-play-btn,
+.video-short:hover .video-play-btn {
+  transform: scale(1.08);
+  background: var(--white);
+}
+
+.video-play-btn.small {
+  width: 56px;
+  height: 56px;
+}
+
+.video-play-btn.small::before {
+  border-left-width: 16px;
+  border-top-width: 9px;
+  border-bottom-width: 9px;
+  margin-left: 4px;
+}
+
+.video-testimonial-meta {
+  padding: 22px 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--line-faint);
+  gap: 16px;
+}
+
+.video-testimonial-tag {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+.video-testimonial-duration {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 13px;
+  color: var(--silver-dim);
+  letter-spacing: 0.02em;
+}
+
+/* ====== VIDEO TESTIMONIALS — SHORTS (9:16) ====== */
+.shorts-row {
+  border-top: 1px solid var(--line-soft);
+  padding-top: 56px;
+}
+
+.shorts-eyebrow {
+  display: flex;
+  align-items: baseline;
+  gap: 32px;
+  margin-bottom: 32px;
+}
+
+.shorts-eyebrow .num {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 28px;
+  color: var(--silver-dim);
+  line-height: 1;
+}
+
+.shorts-eyebrow .title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+.shorts-eyebrow .meta {
+  margin-left: auto;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 13px;
+  color: var(--silver-dim);
+}
+
+.shorts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  max-width: 720px;
+}
+
+.video-short {
+  background: var(--bg-deeper);
+  border: 1px solid var(--line-soft);
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.video-short:hover {
+  border-color: var(--line-strong);
+}
+
+.video-short-thumb {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  background: var(--bg-base);
+}
+
+.video-short-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.4s ease;
+  filter: brightness(0.85);
+}
+
+.video-short:hover .video-short-thumb img {
+  transform: scale(1.03);
+  filter: brightness(1);
+}
+
+.video-short-tag {
+  padding: 16px 22px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--silver);
+  border-top: 1px solid var(--line-faint);
+}
+
+/* ====== VIDEO LIGHTBOX ====== */
+.video-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 40px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.video-lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.video-lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 6, 8, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.video-lightbox-close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--line-strong);
+  background: rgba(10, 10, 14, 0.9);
+  color: var(--white);
+  font-size: 24px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.video-lightbox-close:hover {
+  background: var(--white);
+  color: var(--bg-base);
+}
+
+.video-lightbox-frame {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  z-index: 1;
+}
+
+.video-lightbox-frame.format-long {
+  aspect-ratio: 16 / 9;
+}
+
+.video-lightbox-frame.format-short {
+  aspect-ratio: 9 / 16;
+  max-width: 420px;
+  max-height: 90vh;
+}
+
+.video-lightbox-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--bg-base);
+}
+
+/* ====== FOUNDER BIO ====== */
+.founder-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.founder-image-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.founder-image {
+  background: var(--bg-deeper);
+  border: 1px solid var(--line-soft);
+  aspect-ratio: 4 / 5;
+  position: relative;
+  overflow: hidden;
+}
+
+.founder-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  filter: contrast(1.05) brightness(0.98);
+  transition: filter 0.6s ease;
+}
+
+.founder-image:hover img {
+  filter: contrast(1.08) brightness(1);
+}
+
+.founder-image-secondary {
+  background: var(--bg-deeper);
+  border: 1px solid var(--line-soft);
+  aspect-ratio: 16 / 10;
+  position: relative;
+  overflow: hidden;
+}
+
+.founder-image-secondary img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  display: block;
+  filter: contrast(1.05) brightness(0.92);
+}
+
+.founder-image-secondary-caption {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 18px 22px 16px;
+  background: linear-gradient(180deg, transparent 0%, rgba(6,6,8,0.92) 60%, rgba(6,6,8,0.96) 100%);
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--silver-bright);
+  letter-spacing: 0.01em;
+}
+
+.founder-image-secondary-eyebrow {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-style: normal;
+  font-size: 9px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--silver-dim);
+  margin-bottom: 6px;
+}
+
+.founder-content {
+  padding-top: 20px;
+}
+
+.founder-eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--silver-dim);
+  margin-bottom: 24px;
+}
+
+.founder-name {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: clamp(40px, 4.5vw, 64px);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--white);
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+.founder-bio {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--silver);
+  margin-bottom: 40px;
+  max-width: 580px;
+}
+
+.founder-bio p { margin-bottom: 18px; }
+
+.founder-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.founder-stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.founder-stat-value {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 32px;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.founder-stat-label {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 14px;
+  color: var(--silver-dim);
+}
+
+/* ====== FAQ ====== */
+.faq-list {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--line-soft);
+  padding: 28px 0;
+  cursor: pointer;
+  transition: padding 0.3s ease;
+}
+
+.faq-item:first-child {
+  border-top: 1px solid var(--line-soft);
+}
+
+.faq-q {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+}
+
+.faq-q-text {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 19px;
+  color: var(--white);
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+}
+
+.faq-toggle {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  position: relative;
+  border: 1px solid var(--line-soft);
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.faq-toggle::before,
+.faq-toggle::after {
+  content: '';
+  position: absolute;
+  background: var(--silver);
+  transition: all 0.3s ease;
+}
+
+.faq-toggle::before {
+  top: 50%;
+  left: 25%;
+  width: 50%;
+  height: 1px;
+}
+
+.faq-toggle::after {
+  left: 50%;
+  top: 25%;
+  width: 1px;
+  height: 50%;
+}
+
+.faq-item.open .faq-toggle::after {
+  transform: rotate(90deg);
+  opacity: 0;
+}
+
+.faq-item.open .faq-toggle {
+  border-color: var(--white);
+}
+
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.faq-a-inner {
+  padding-top: 20px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--silver);
+  max-width: 760px;
+}
+
+.faq-a-inner p {
+  margin-bottom: 14px;
+}
+
+.faq-a-inner p:last-child {
+  margin-bottom: 0;
+}
+
+.faq-a-inner em {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--silver-bright);
+  letter-spacing: 0.005em;
+}
+
+.faq-a-inner strong {
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: -0.005em;
+}
+
+/* Steps list (process candidature) */
+.faq-steps {
+  list-style: none;
+  counter-reset: faq-step;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.faq-steps li {
+  counter-increment: faq-step;
+  position: relative;
+  padding: 18px 0 18px 56px;
+  border-top: 1px solid var(--line-faint);
+}
+
+.faq-steps li:last-child {
+  border-bottom: 1px solid var(--line-faint);
+}
+
+.faq-steps li::before {
+  content: counter(faq-step, decimal-leading-zero) ".";
+  position: absolute;
+  left: 0;
+  top: 18px;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 22px;
+  color: var(--silver-dim);
+  letter-spacing: 0.02em;
+}
+
+/* Traits list (profil recherché) */
+.faq-traits {
+  list-style: none;
+  margin: 8px 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 32px;
+}
+
+.faq-traits li {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--white);
+  letter-spacing: -0.005em;
+}
+
+.faq-traits .trait-mark {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--silver-dim);
+  font-size: 18px;
+}
+
+.faq-item.open .faq-a {
+  max-height: 1200px;
+}
+
+/* ====== PROMISE / FINAL ====== */
+.promise-block {
+  text-align: center;
+  padding: 100px 80px 80px;
+  max-width: 1100px;
+  margin: 0 auto;
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.promise-eyebrow {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 18px;
+  color: var(--silver-mid);
+  margin-bottom: 28px;
+  letter-spacing: 0.05em;
+}
+
+.promise-headline {
+  font-family: 'Inter', sans-serif;
+  font-weight: 900;
+  font-size: clamp(36px, 5.5vw, 80px);
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  color: var(--white);
+  text-transform: uppercase;
+  margin-bottom: 40px;
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.promise-headline .accent {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  text-transform: none;
+  letter-spacing: -0.02em;
+  color: var(--silver-bright);
+}
+
+.promise-sub {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 20px;
+  color: var(--silver);
+  max-width: 720px;
+  margin: 0 auto 56px;
+  line-height: 1.5;
+}
+
+/* ====== CANDIDATURE FORM ====== */
+.candidature-section {
+  padding: 140px 80px 120px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.candidature-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.candidature-eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--silver-dim);
+  margin-bottom: 24px;
+}
+
+.candidature-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 900;
+  font-size: clamp(40px, 6vw, 88px);
+  letter-spacing: -0.035em;
+  line-height: 1;
+  color: var(--white);
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+.candidature-sub {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 19px;
+  color: var(--silver-bright);
+  max-width: 680px;
+  margin: 0 auto;
+  line-height: 1.55;
+}
+
+.candidature-meta {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+
+.candidature-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--silver-mid);
+  letter-spacing: 0.02em;
+}
+
+.candidature-meta-item .dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--silver);
+}
+
+.form-frame {
+  background: var(--bg-deeper);
+  border: 1px solid var(--line-soft);
+  padding: 8px;
+  min-height: 720px;
+  position: relative;
+  overflow: hidden;
+}
+
+.form-frame iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: var(--bg-deeper);
+  min-height: 1200px;
+}
+
+/* ====== FOOTER ====== */
+.footer {
+  padding: 60px 80px 40px;
+  border-top: 1px solid var(--line-faint);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 13px;
+  color: var(--silver-dim);
+  letter-spacing: 0.05em;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer-logo {
+  height: 24px;
+  width: auto;
+  display: block;
+  opacity: 0.85;
+}
+
+.footer-copy {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 13px;
+  color: var(--silver-dim);
+}
+
+.footer-meta {
+  display: flex;
+  gap: 32px;
+}
+
+/* ====== REVEAL ====== */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 1s cubic-bezier(0.2, 0.8, 0.2, 1), transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 1024px) {
+  .hero { padding: 120px 40px 80px; }
+  section.editorial, .candidature-section { padding-left: 40px; padding-right: 40px; }
+  .topnav { padding: 16px 40px; }
+  .hero-video { margin-top: 56px; }
+  .pillars-grid { grid-template-columns: repeat(2, 1fr); }
+  .video-testimonials-row { grid-template-columns: 1fr; }
+  .shorts-grid { max-width: 100%; }
+  .bonus-block { padding: 48px 40px; gap: 36px; }
+  .bonus-mark { font-size: 72px; }
+  .founder-grid { grid-template-columns: 1fr; gap: 48px; }
+  .founder-image-stack { max-width: 500px; }
+  .founder-stats { grid-template-columns: 1fr 1fr; }
+  .promise-block { padding: 80px 40px 60px; }
+  .footer { padding: 40px; flex-direction: column; gap: 16px; align-items: flex-start; }
+  .video-lightbox { padding: 40px 24px; }
+}
+
+@media (max-width: 640px) {
+  .hero { padding: 110px 24px 60px; }
+  section.editorial, .candidature-section { padding-left: 24px; padding-right: 24px; }
+  .topnav { padding: 14px 24px; }
+  .topnav-cta { font-size: 11px; padding: 8px 14px; }
+  .topnav-logo { height: 26px; }
+  .hero-negations { gap: 20px 32px; }
+  .hero-video { margin-top: 48px; margin-bottom: 40px; }
+  .video-eyebrow-row { flex-wrap: wrap; gap: 12px; }
+  .video-eyebrow-row .meta { margin-left: 0; width: 100%; }
+  .section-header { flex-direction: column; gap: 16px; align-items: flex-start; }
+  .section-header-tag { margin-left: 0; }
+  .pillars-grid { grid-template-columns: 1fr; }
+  .pillar { padding: 40px 28px; min-height: 320px; }
+  .bonus-block { flex-direction: column; align-items: flex-start; padding: 36px 28px; gap: 16px; }
+  .bonus-mark { font-size: 60px; margin-top: 0; }
+  .video-testimonial-meta { flex-direction: column; align-items: flex-start; gap: 6px; padding: 18px 22px; }
+  .shorts-eyebrow { flex-wrap: wrap; gap: 12px; }
+  .shorts-eyebrow .meta { margin-left: 0; width: 100%; }
+  .shorts-grid { grid-template-columns: 1fr 1fr; }
+  .video-play-btn { width: 60px; height: 60px; }
+  .video-play-btn::before { border-left-width: 16px; border-top-width: 9px; border-bottom-width: 9px; margin-left: 4px; }
+  .video-play-btn.small { width: 44px; height: 44px; }
+  .video-play-btn.small::before { border-left-width: 12px; border-top-width: 7px; border-bottom-width: 7px; margin-left: 3px; }
+  .founder-stats { grid-template-columns: 1fr; gap: 24px; }
+  .candidature-meta { gap: 24px; }
+  .video-lightbox-close { top: 16px; right: 16px; width: 40px; height: 40px; font-size: 20px; }
+  .video-lightbox { padding: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- =============== TOP NAV =============== -->
+<nav class="topnav">
+  <a href="#" class="topnav-brand" aria-label="Boostmentor">
+    <img src="logo-boostmentor.png" alt="Boostmentor" class="topnav-logo">
+  </a>
+  <a href="#candidature" class="topnav-cta">Candidater</a>
+</nav>
+
+<!-- =============== HERO + VIDEO =============== -->
+<section class="hero">
+  <div class="hero-eyebrow-row reveal">
+    <span class="eyebrow">RECRUTEMENT — SETTER A-PLAYER</span>
+    <span class="divider"></span>
+    <span class="serif" style="font-size: 14px; color: var(--silver-dim);">Édition 2026</span>
+  </div>
+
+  <h1 class="hero-h1 reveal">
+    Deviens setter A-player<br>
+    pour les meilleurs <span class="accent">coachs francophones.</span>
+  </h1>
+
+  <p class="hero-sub reveal">
+    Formé. Placé. Payé au résultat. La voie rapide pour devenir un setter qui encaisse 3 000€+/mois sur des offres premium — sans avoir à chasser tes propres clients.
+  </p>
+
+  <div class="hero-negations reveal">
+    <div class="hero-negation"><span class="check"></span>Sans formation théorique au rabais</div>
+    <div class="hero-negation"><span class="check"></span>Sans coachs qui paient pas</div>
+    <div class="hero-negation"><span class="check"></span>Sans repartir de zéro à chaque mission</div>
+  </div>
+
+  <!-- VIDEO INTÉGRÉE AU HERO -->
+  <div class="hero-video reveal">
+    <div class="video-eyebrow-row">
+      <span class="num">01.</span>
+      <span class="title">La méthode Boostmentor en vidéo</span>
+      <span class="meta">Vidéo de recrutement</span>
+    </div>
+
+    <div class="video-frame">
+      <iframe
+        src="https://www.loom.com/embed/4dbfbf7e596a4ab7ba3322932e1dd5c5?hide_owner=true&hide_share=true&hide_title=true&hideEmbedTopBar=true"
+        frameborder="0"
+        webkitallowfullscreen
+        mozallowfullscreen
+        allowfullscreen
+        title="Boostmentor — Recrutement Setter">
+      </iframe>
+    </div>
+  </div>
+
+  <div class="hero-cta reveal">
+    <a href="#candidature" class="btn-primary">Je dépose ma candidature</a>
+  </div>
+</section>
+
+<div class="fine-rule"></div>
+
+<!-- =============== SECTION 02 — LE SYSTÈME =============== -->
+<section class="editorial">
+  <div class="section-header reveal">
+    <span class="section-header-num">02.</span>
+    <h2 class="section-header-title">Le système</h2>
+    <span class="section-header-tag">Quatre piliers — un seul but</span>
+  </div>
+
+  <p class="section-intro reveal">
+    Boostmentor n'est pas une formation en ligne de plus. C'est un <em>écosystème complet</em> qui prend en charge ta formation, ton coaching, ton placement et ton management, pour que tu te concentres uniquement sur une chose : setter.
+  </p>
+
+  <div class="pillars-grid">
+    <div class="pillar reveal">
+      <div class="pillar-num">I.</div>
+      <h3 class="pillar-title">Formé</h3>
+      <p class="pillar-tag">Formation propriétaire — 10 heures</p>
+      <p class="pillar-desc">
+        10 heures de formation poussée sur la prospection — <em style="color: var(--silver-bright); font-style: italic; font-family: 'Fraunces', serif;">bien au-delà de ce que tu sais déjà</em>. Présuasion, qualification, ouverture, traitement d'objections, prise de RDV. Pas de théorie YouTube : un framework éprouvé sur 1 500+ appels analysés.
+      </p>
+    </div>
+
+    <div class="pillar reveal">
+      <div class="pillar-num">II.</div>
+      <h3 class="pillar-title">Coaché</h3>
+      <p class="pillar-tag">3 lives hebdomadaires — expert en vente</p>
+      <p class="pillar-desc">
+        Trois lives par semaine animés par un expert en vente. Tu optimises tes compétences en continu, sur des cas réels, aux côtés de setters qui performent déjà. L'écosystème qui rend les bons setters excellents.
+      </p>
+    </div>
+
+    <div class="pillar reveal">
+      <div class="pillar-num">III.</div>
+      <h3 class="pillar-title">Placé</h3>
+      <p class="pillar-tag">Chez des coachs déjà à 10K€+/mois</p>
+      <p class="pillar-desc">
+        On te connecte directement avec nos clients coachs qui ont déjà une offre validée, un pipeline qui tourne et de quoi te payer. Tu ne perds plus de temps à prospecter des coachs amateurs qui ne convertissent pas.
+      </p>
+    </div>
+
+    <div class="pillar reveal">
+      <div class="pillar-num">IV.</div>
+      <h3 class="pillar-title">Payé</h3>
+      <p class="pillar-tag">Commission 10–15% sur du 2 500€+</p>
+      <p class="pillar-desc">
+        Tu touches une commission directe sur chaque vente fermée. Sur des offres à 2 500€, 5 000€ ou 7 000€, le calcul est simple — et tes revenus suivent ton exécution, pas ton CV.
+      </p>
+    </div>
+  </div>
+
+  <!-- BONUS BLOCK : challenges & cadeaux -->
+  <div class="bonus-block reveal">
+    <div class="bonus-mark">+</div>
+    <div class="bonus-content">
+      <div class="bonus-eyebrow">— Bonus récurrent —</div>
+      <h3 class="bonus-title">Challenges, virements et cadeaux.</h3>
+      <p class="bonus-desc">
+        Régulièrement, je lance des challenges internes pour les setters de l'écosystème — avec virements directs et cadeaux à la clé pour ceux qui performent le mieux. Une couche de motivation supplémentaire pour t'amener au niveau au-dessus.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="fine-rule"></div>
+
+<!-- =============== SECTION 03 — RÉSULTATS =============== -->
+<section class="editorial">
+  <div class="section-header reveal">
+    <span class="section-header-num">03.</span>
+    <h2 class="section-header-title">Résultats</h2>
+    <span class="section-header-tag">Setters & coachs</span>
+  </div>
+
+  <p class="section-intro reveal">
+    Les chiffres parlent à la place des promesses. Découvre directement les retours de coachs et setters passés par <em>l'écosystème Boostmentor</em> — interviews complètes et formats courts.
+  </p>
+
+  <!-- TÉMOIGNAGES VIDÉO LONGUES (16:9) -->
+  <div class="video-testimonials-row">
+    <div class="video-testimonial reveal" data-video-id="rpa5HQSAkeY" data-format="long">
+      <div class="video-testimonial-thumb">
+        <img src="https://i.ytimg.com/vi/rpa5HQSAkeY/maxresdefault.jpg" alt="Témoignage infopreneur — Boostmentor" loading="lazy" onerror="this.src='https://i.ytimg.com/vi/rpa5HQSAkeY/hqdefault.jpg'" />
+        <div class="video-testimonial-overlay">
+          <div class="video-play-btn"></div>
+        </div>
+      </div>
+      <div class="video-testimonial-meta">
+        <span class="video-testimonial-tag">Interview · Infopreneur</span>
+        <span class="video-testimonial-duration">Voir le témoignage</span>
+      </div>
+    </div>
+
+    <div class="video-testimonial reveal" data-video-id="dgjIc803q5c" data-format="long">
+      <div class="video-testimonial-thumb">
+        <img src="https://i.ytimg.com/vi/dgjIc803q5c/maxresdefault.jpg" alt="Témoignage infopreneur — Boostmentor" loading="lazy" onerror="this.src='https://i.ytimg.com/vi/dgjIc803q5c/hqdefault.jpg'" />
+        <div class="video-testimonial-overlay">
+          <div class="video-play-btn"></div>
+        </div>
+      </div>
+      <div class="video-testimonial-meta">
+        <span class="video-testimonial-tag">Interview · Infopreneur</span>
+        <span class="video-testimonial-duration">Voir le témoignage</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TÉMOIGNAGES SHORTS (9:16 vertical) -->
+  <div class="shorts-row reveal">
+    <div class="shorts-eyebrow">
+      <span class="num">+</span>
+      <span class="title">Formats courts</span>
+      <span class="meta">Verbatims directs</span>
+    </div>
+
+    <div class="shorts-grid">
+      <div class="video-short" data-video-id="SxlspC3ZoVo" data-format="short">
+        <div class="video-short-thumb">
+          <img src="https://i.ytimg.com/vi/SxlspC3ZoVo/maxresdefault.jpg" alt="Short témoignage — Boostmentor" loading="lazy" onerror="this.src='https://i.ytimg.com/vi/SxlspC3ZoVo/hqdefault.jpg'" />
+          <div class="video-testimonial-overlay">
+            <div class="video-play-btn small"></div>
+          </div>
+        </div>
+        <div class="video-short-tag">Short #01</div>
+      </div>
+
+      <div class="video-short" data-video-id="Hh6TgmIlgYw" data-format="short">
+        <div class="video-short-thumb">
+          <img src="https://i.ytimg.com/vi/Hh6TgmIlgYw/maxresdefault.jpg" alt="Short témoignage — Boostmentor" loading="lazy" onerror="this.src='https://i.ytimg.com/vi/Hh6TgmIlgYw/hqdefault.jpg'" />
+          <div class="video-testimonial-overlay">
+            <div class="video-play-btn small"></div>
+          </div>
+        </div>
+        <div class="video-short-tag">Short #02</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== VIDEO LIGHTBOX (modal) =============== -->
+<div class="video-lightbox" id="videoLightbox" aria-hidden="true">
+  <div class="video-lightbox-backdrop" onclick="closeLightbox()"></div>
+  <button class="video-lightbox-close" onclick="closeLightbox()" aria-label="Fermer">×</button>
+  <div class="video-lightbox-frame" id="videoLightboxFrame"></div>
+</div>
+
+<div class="fine-rule"></div>
+
+<!-- =============== SECTION 04 — FONDATEUR =============== -->
+<section class="editorial">
+  <div class="section-header reveal">
+    <span class="section-header-num">04.</span>
+    <h2 class="section-header-title">Fondateur</h2>
+    <span class="section-header-tag">Clément Chaplain</span>
+  </div>
+
+  <div class="founder-grid">
+    <div class="founder-image-stack reveal">
+      <div class="founder-image">
+        <img src="clement-portrait.jpg" alt="Clément Chaplain — Fondateur Boostmentor" />
+      </div>
+      <div class="founder-image-secondary">
+        <img src="clement-conference.jpg?v=2" alt="Clément Chaplain en intervention publique" />
+        <div class="founder-image-secondary-caption">
+          <span class="founder-image-secondary-eyebrow">— En intervention —</span>
+          Conférence privée devant l'écosystème Boostmentor
+        </div>
+      </div>
+    </div>
+
+    <div class="founder-content reveal">
+      <div class="founder-eyebrow">À propos du fondateur</div>
+      <h3 class="founder-name">Clément Chaplain</h3>
+      <div class="founder-bio">
+        <p>
+          200 000€ générés avant ses 18 ans. 1 500+ appels de vente analysés. 55 000€ investis dans ses propres compétences. Interviewé sur CNEWS dans <em style="color: var(--silver-bright); font-style: italic; font-family: 'Fraunces', serif;">Parlons Business</em>. Conférencier en Asie et en Europe.
+        </p>
+        <p>
+          Avec Boostmentor, Clément a accompagné plus de 150 clients sur ses offres payantes et formé des setters placés chez des coachs en trading, en DJ, en sport, en anglais, en productivité, en bien-être et bien sûr en make money online — toutes niches confondues.
+        </p>
+        <p>
+          Aujourd'hui, il ouvre l'écosystème à de nouveaux setters francophones ambitieux, prêts à monter en gamme et à setter pour les meilleurs.
+        </p>
+      </div>
+
+      <div class="founder-stats">
+        <div class="founder-stat">
+          <span class="founder-stat-value">200K€</span>
+          <span class="founder-stat-label">générés avant 18 ans</span>
+        </div>
+        <div class="founder-stat">
+          <span class="founder-stat-value">1 500+</span>
+          <span class="founder-stat-label">appels de vente pris</span>
+        </div>
+        <div class="founder-stat">
+          <span class="founder-stat-value">150</span>
+          <span class="founder-stat-label">clients accompagnés</span>
+        </div>
+        <div class="founder-stat">
+          <span class="founder-stat-value">CNEWS</span>
+          <span class="founder-stat-label">passage TV — Parlons Business</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="fine-rule"></div>
+
+<!-- =============== SECTION 05 — FAQ =============== -->
+<section class="editorial">
+  <div class="section-header reveal">
+    <span class="section-header-num">05.</span>
+    <h2 class="section-header-title">Questions</h2>
+    <span class="section-header-tag">Avant de candidater</span>
+  </div>
+
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q">
+        <span class="faq-q-text">Est-ce que je dois déjà avoir de l'expérience en setting ?</span>
+        <span class="faq-toggle"></span>
+      </div>
+      <div class="faq-a"><div class="faq-a-inner">
+        <p>Oui. Il est <em>important d'avoir des bases solides en setting</em>. Nous ne recrutons pas de setter débutant — si tu as moins de 6 mois d'expérience en setting, ne candidate pas.</p>
+        <p>Boostmentor n'est pas une école de découverte du métier : c'est un écosystème pour setters qui veulent passer au niveau au-dessus.</p>
+      </div></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">
+        <span class="faq-q-text">Combien je peux espérer gagner dès le premier mois ?</span>
+        <span class="faq-toggle"></span>
+      </div>
+      <div class="faq-a"><div class="faq-a-inner">
+        <p>Concentre-toi d'abord sur les actions qui te rendent plus compétent — la rémunération suit, elle ne précède jamais.</p>
+        <p>Cela dit, tu peux raisonnablement espérer générer entre <em>1 000€ et 3 000€ dès ton premier mois</em>, à condition de t'investir sérieusement, d'assister aux appels de groupe et d'appliquer le plan d'action ensemble.</p>
+      </div></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">
+        <span class="faq-q-text">Est-ce que la formation est payante ?</span>
+        <span class="faq-toggle"></span>
+      </div>
+      <div class="faq-a"><div class="faq-a-inner">
+        <p>La formation est <em>totalement gratuite</em>. Tout ce qu'on attend de toi : que tu démontres ta motivation et ton engagement lors de l'appel de candidature.</p>
+        <p>Si ton profil est retenu, tu accèdes à l'écosystème complet sans aucun frais — formation, lives hebdomadaires, accompagnement, placement.</p>
+      </div></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">
+        <span class="faq-q-text">Combien de temps avant d'être intégré et placé ?</span>
+        <span class="faq-toggle"></span>
+      </div>
+      <div class="faq-a"><div class="faq-a-inner">
+        <p>Si tu as déjà des compétences solides et que ton profil correspond, tu es <em>intégré dans l'entreprise sous 48 heures</em> qui suivent l'appel de candidature.</p>
+        <p>Le placement chez un coach actif suit immédiatement après ta phase d'onboarding, en fonction de ton niveau et des besoins de l'écosystème à ce moment-là.</p>
+      </div></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">
+        <span class="faq-q-text">Que se passe-t-il après ma candidature ?</span>
+        <span class="faq-toggle"></span>
+      </div>
+      <div class="faq-a"><div class="faq-a-inner">
+        <p>Le process se déroule en trois temps :</p>
+        <ol class="faq-steps">
+          <li><strong>Appel personnel.</strong> Moi ou un membre de mon équipe te contactons directement pour qualifier ton profil en profondeur et voir si on peut travailler ensemble.</li>
+          <li><strong>Formation vidéo avancée.</strong> Si ton profil est retenu, tu reçois une formation pensée pour des setters déjà compétents — l'objectif est d'aller plus en profondeur sur les mécaniques avancées.</li>
+          <li><strong>Intégration complète.</strong> Tu rejoins l'écosystème : documentation, contrat de protection des données, accès aux trois appels hebdomadaires d'optimisation, et accès à notre IA propriétaire — entraînée sur des dizaines de milliers de messages de prospection et l'intégralité de mon savoir — pour analyser tes communications en temps réel.</li>
+        </ol>
+      </div></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">
+        <span class="faq-q-text">Quel est le profil que vous cherchez vraiment ?</span>
+        <span class="faq-toggle"></span>
+      </div>
+      <div class="faq-a"><div class="faq-a-inner">
+        <p>Le profil qu'on veut vraiment :</p>
+        <ul class="faq-traits">
+          <li><span class="trait-mark">—</span> Déterminé</li>
+          <li><span class="trait-mark">—</span> Enseignable</li>
+          <li><span class="trait-mark">—</span> Humain</li>
+          <li><span class="trait-mark">—</span> Authentique</li>
+          <li><span class="trait-mark">—</span> Discipliné</li>
+        </ul>
+        <p style="margin-top: 20px;">Le reste — les compétences, les méthodes, les outils — on s'en occupe. Mais ces cinq qualités-là, <em>elles ne se forment pas, elles se reconnaissent</em>.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<div class="fine-rule"></div>
+
+<!-- =============== PROMISE =============== -->
+<section class="promise-block reveal">
+  <div class="promise-eyebrow">— L'engagement Boostmentor —</div>
+  <h2 class="promise-headline">
+    Si tu joues le jeu,<br>
+    <span class="accent">on joue le nôtre.</span>
+  </h2>
+  <p class="promise-sub">
+    Tu es formé, placé chez un coach actif et accompagné semaine après semaine. Si tu n'as pas setté ton premier appel qualifié sous 30 jours en exécutant le protocole, on continue gratuitement jusqu'à ce que ce soit fait.
+  </p>
+  <a href="#candidature" class="btn-primary">Je dépose ma candidature</a>
+</section>
+
+<!-- =============== CANDIDATURE =============== -->
+<section class="candidature-section" id="candidature">
+  <div class="candidature-header reveal">
+    <div class="candidature-eyebrow">— Section finale —</div>
+    <h2 class="candidature-title">Candidate.</h2>
+    <p class="candidature-sub">
+      L'écosystème est volontairement fermé. Chaque candidature est lue, qualifiée et étudiée individuellement. Si ton profil correspond, on te recontacte sous 48h pour la suite.
+    </p>
+    <div class="candidature-meta">
+      <div class="candidature-meta-item"><span class="dot"></span>Lecture sous 48h</div>
+      <div class="candidature-meta-item"><span class="dot"></span>Places limitées</div>
+      <div class="candidature-meta-item"><span class="dot"></span>100% gratuit</div>
+    </div>
+  </div>
+
+  <div class="form-frame reveal">
+    <iframe
+      src="https://docs.google.com/forms/d/e/1FAIpQLSf43tSPLBrBlSu5f1n8spBXzFpr2J3Jk8wXcx31VLBXmEfWxw/viewform?embedded=true"
+      width="100%"
+      height="1200"
+      frameborder="0"
+      marginheight="0"
+      marginwidth="0"
+      title="Candidature Setter Boostmentor">
+      Chargement du formulaire…
+    </iframe>
+  </div>
+</section>
+
+<!-- =============== FOOTER =============== -->
+<footer class="footer">
+  <div class="footer-brand">
+    <img src="logo-boostmentor.png" alt="Boostmentor" class="footer-logo">
+    <span class="footer-copy">© 2026</span>
+  </div>
+  <div class="footer-meta">
+    <span>Recrutement Setter</span>
+    <span>·</span>
+    <span>Édition 2026</span>
+  </div>
+</footer>
+
+<script>
+// ===== Reveal on scroll =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-visible');
+    }
+  });
+}, { threshold: 0.05, rootMargin: '0px 0px -80px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ===== FAQ accordion =====
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.addEventListener('click', () => {
+    item.classList.toggle('open');
+  });
+});
+
+// ===== Video Lightbox (testimonials) =====
+const lightbox = document.getElementById('videoLightbox');
+const lightboxFrame = document.getElementById('videoLightboxFrame');
+
+function openLightbox(videoId, format) {
+  lightboxFrame.className = 'video-lightbox-frame format-' + format;
+  lightboxFrame.innerHTML = `
+    <iframe
+      src="https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1"
+      title="Témoignage Boostmentor"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen>
+    </iframe>
+  `;
+  lightbox.classList.add('is-open');
+  lightbox.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  lightbox.classList.remove('is-open');
+  lightbox.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+  // Petit délai pour laisser l'animation finir avant de tuer l'iframe (qui stoppe l'audio)
+  setTimeout(() => {
+    lightboxFrame.innerHTML = '';
+  }, 400);
+}
+
+// Bind sur tous les éléments vidéo (longues + shorts)
+document.querySelectorAll('[data-video-id]').forEach(el => {
+  el.addEventListener('click', () => {
+    const videoId = el.getAttribute('data-video-id');
+    const format = el.getAttribute('data-format') || 'long';
+    openLightbox(videoId, format);
+  });
+});
+
+// Fermer la lightbox avec ESC
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && lightbox.classList.contains('is-open')) {
+    closeLightbox();
+  }
+});
+</script>
+
+</body>
+</html>
